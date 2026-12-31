@@ -1,29 +1,266 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IaraY6009</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      line-height: 1.6;
-    }
-    main { padding: 2rem; max-width: 36rem; }
-    h1 { margin: 0 0 .5rem; font-size: 2.5rem; line-height: 1.2; }
-    p { margin: 0 0 1rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IaraY6009 포트폴리오</title>
+<meta name="description" content="StudentAI, Bean Archive, soolbot을 만든 IaraY6009의 포트폴리오. AI가 할 일과 코드가 할 일을 나눠 틀리지 않는 답을 만듭니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h16' stroke='%23ffc21a' stroke-width='9'/%3E%3Cpath d='M16 16h16' stroke='%230b5cc4' stroke-width='9'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff' stroke='%2315233b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#fff; --band:#e9eff6; --ink:#15233b; --soft:#4b5a73; --rule:#c9d3e0;
+  --code:#0b5cc4; --ai:#ffc21a; --you:#8b98ab; --link:#0b5cc4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ground:#101b2e; --band:#18263e; --ink:#eef3fa; --soft:#aebbd0; --rule:#33435f;
+    --code:#4d96f5; --ai:#ffc93c; --you:#7f8da5; --link:#8cbcff}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.75 "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:70rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+h1{font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.2;letter-spacing:-.035em;max-width:15em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.25;letter-spacing:-.025em}
+h3{font-size:1.125rem;line-height:1.5}
+a{color:var(--link);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--code);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.lead{font-size:1.1875rem;max-width:36em}
+.soft{color:var(--soft)}
+
+.top{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;align-items:baseline;padding-block:1.5rem}
+.top strong{margin-right:auto;font-size:1.125rem}
+.top a{color:inherit}
+
+.hero{padding-block:clamp(2.5rem,7vw,5.5rem) clamp(3rem,6vw,4.5rem)}
+.hero .lead{margin-top:1.25rem}
+.map{background:var(--band);padding-block:clamp(2rem,5vw,3.25rem)}
+.asks{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem}
+.asks button{font:inherit;font-weight:500;line-height:1.4;color:var(--ink);background:var(--ground);border:2px solid transparent;border-radius:.375rem;padding:.625rem 1rem;cursor:pointer;text-align:left}
+.asks button:hover{border-color:var(--you)}
+.asks button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--ground)}
+.legend{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:2rem;font-size:.9375rem}
+.legend span::before{content:"";display:inline-block;width:1.75rem;height:.625rem;margin-right:.5rem;background:var(--c)}
+
+.route{display:flex;margin-top:2rem}
+.route li{flex:1;position:relative;padding:3.25rem 1.25rem 0 0;line-height:1.55}
+.route li:last-child{flex:0 1 13rem;padding-right:0}
+.route li::before{content:"";position:absolute;top:.625rem;left:1rem;right:-1rem;height:.875rem;background:var(--c);transform-origin:left}
+.route li:last-child::before{display:none}
+.route li::after{content:"";position:absolute;top:0;left:0;width:2.125rem;height:2.125rem;border-radius:50%;background:var(--ground);border:.4375rem solid var(--c);box-shadow:0 0 0 .1875rem var(--ink)}
+.route b{display:block}
+[data-by=ai]{--c:var(--ai)} [data-by=code]{--c:var(--code)} [data-by=you]{--c:var(--you)}
+.run li::before{animation:run .38s calc(var(--i)*.3s) both linear}
+@keyframes run{from{transform:scaleX(0)}}
+.answer{margin-top:1.75rem;max-width:44em}
+
+.work{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.work+.work{border-top:1px solid var(--rule)}
+.work>.lead{margin-top:.75rem}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.5rem clamp(2rem,5vw,4.5rem);margin-top:2.25rem}
+.cols>div>*+*{margin-top:1rem}
+.facts{display:grid;align-self:start;gap:1.125rem;align-content:start;border-left:.5rem solid var(--code);padding-left:1.5rem}
+.facts dt{font-weight:700}
+.facts dd{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2rem;font-weight:500}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.5rem}
+.checks li{border-top:.25rem solid var(--code);padding-top:.5rem}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.875rem,2.4vw,1.75rem);margin-top:2.5rem}
+.phones img{border-radius:1rem;border:1px solid var(--rule);width:100%}
+figcaption{margin-top:.625rem;font-size:.9375rem;color:var(--soft)}
+.score{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.score caption{text-align:left;font-weight:700;padding-bottom:.5rem}
+.score th,.score td{padding:.5rem 0;border-top:1px solid var(--rule);font-weight:400;text-align:left}
+.score td{text-align:right;white-space:nowrap}
+.score .key>*{font-weight:700}
+.shot img{border-radius:.5rem;width:100%}
+.small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2rem,5vw,4.5rem)}
+.small>article>*+*{margin-top:.75rem}
+.small .links{margin-top:1.25rem}
+.small h2{font-size:1.625rem}
+
+.record{background:var(--band);padding-block:clamp(3rem,7vw,5rem)}
+.awards{margin-top:1.75rem}
+.awards li{display:grid;grid-template-columns:8rem 1fr 10rem;gap:.125rem 1.5rem;padding-block:.875rem;border-top:1px solid var(--rule)}
+.awards b{font-size:1.125rem}
+.paper{margin-top:3rem;max-width:46em}
+.paper p{margin-top:.5rem}
+footer{padding-block:3rem}
+
+@media (max-width:52rem){
+  .cols,.small{grid-template-columns:minmax(0,1fr)}
+  .route{flex-direction:column}
+  .route li,.route li:last-child{flex:none;padding:.125rem 0 1.75rem 3.5rem}
+  .route li:last-child{padding-bottom:0}
+  .route li::before{top:1rem;bottom:-1rem;left:.625rem;right:auto;width:.875rem;height:auto;transform-origin:top}
+  @keyframes run{from{transform:scaleY(0)}}
+  .awards li{grid-template-columns:1fr}
+}
+@media (max-width:40rem){.top strong{flex-basis:100%}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run li::before{animation:none}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>안녕하세요</h1>
-    <p>IaraY6009의 GitHub Pages입니다.</p>
-    <a href="https://github.com/IaraY6009">GitHub 프로필</a>
-  </main>
+<header class="wrap top">
+  <strong>IaraY6009</strong>
+  <a href="#work">프로젝트</a>
+  <a href="#record">수상과 논문</a>
+  <a href="https://github.com/IaraY6009">GitHub</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1>AI가 할 일과 코드가 할 일을 나눕니다</h1>
+  <p class="lead">대구가톨릭대학교 AI빅데이터공학과 학부생이고, AI 서비스를 만듭니다. 틀리면 안 되는 판단은 코드가 하고, AI는 읽고 찾고 설명하는 일을 맡습니다.</p>
+</section>
+
+<section class="map" aria-labelledby="map-title">
+  <div class="wrap">
+    <h2 id="map-title">질문 하나가 지나가는 길</h2>
+    <div class="asks" id="asks">
+      <button type="button" aria-pressed="true">나 지금 졸업할 수 있어?</button>
+      <button type="button" aria-pressed="false">이 원두, 어떻게 내려?</button>
+      <button type="button" aria-pressed="false">평점 4점 이상인 게 몇 개야?</button>
+      <button type="button" aria-pressed="false">5만원 이하 부드러운 위스키</button>
+    </div>
+    <div class="legend"><span data-by="code">코드가 처리</span><span data-by="ai">AI가 처리</span><span data-by="you">사용자가 결정</span></div>
+    <div aria-live="polite">
+      <ol class="route run" id="route">
+        <li data-by="ai" style="--i:0"><b>AI</b>질문의 의도를 찾습니다</li>
+        <li data-by="code" style="--i:1"><b>코드</b>학적과 성적을 조회합니다</li>
+        <li data-by="code" style="--i:2"><b>코드</b>학과별 졸업 규칙과 대조합니다</li>
+        <li data-by="ai" style="--i:3"><b>AI</b>결과를 문장으로 설명합니다</li>
+      </ol>
+      <p class="answer" id="answer">StudentAI는 졸업 가능 여부를 AI에게 묻지 않습니다. 규칙으로 판정한 결과만 AI에게 넘깁니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="work">
+  <section class="work" id="studentai">
+    <h2>StudentAI</h2>
+    <p class="lead">학사와 장학 정보를 물어보면 답하는 대학생용 챗봇</p>
+    <div class="cols">
+      <div>
+        <p>학사 정보는 홈페이지, 학사 시스템, 공지 게시판에 흩어져 있습니다. 졸업할 수 있는지 알려면 학생이 성적과 학칙을 직접 대조해야 합니다.</p>
+        <p>StudentAI는 질문의 의도에 따라 길을 나눕니다. 규정은 문서에서 찾고, 성적과 장학 내역은 학생 데이터에서 조회하고, 졸업 요건은 학과별 규칙으로 판정합니다.</p>
+        <h3>졸업 요건에서 코드가 확인하는 네 가지</h3>
+        <ul class="checks"><li>총 이수 학점</li><li>전공 학점</li><li>필수 과목 이수</li><li>최소 평균 평점</li></ul>
+      </div>
+      <dl class="facts">
+        <div><dt>맡은 일</dt><dd>팀 프로젝트에서 백엔드 담당</dd></div>
+        <div><dt>사용 기술</dt><dd>FastAPI, PostgreSQL(pgvector), Gemini API, React</dd></div>
+        <div><dt>수상</dt><dd>교내 캡스톤디자인 장려상을 포함해 세 곳에서 수상</dd></div>
+        <div><dt>논문</dt><dd>한국정보기술학회 2026 하계종합학술대회 논문집에 게재</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="work" id="bean">
+    <h2>Bean Archive</h2>
+    <p class="lead">원두 봉투를 찍으면 로스터가 공개한 추출법을 찾아, 물 붓는 순간까지 안내하는 앱</p>
+    <div class="phones">
+      <figure><img src="images/bean-home.webp" width="480" height="1039" loading="lazy" alt="봉투 찍기와 검색하기 단추가 있는 첫 화면"><figcaption>봉투를 찍거나 검색</figcaption></figure>
+      <figure><img src="images/bean-search.webp" width="480" height="1039" loading="lazy" alt="비슷한 예가체프 원두 여덟 개가 나온 목록"><figcaption>비슷하면 직접 고르기</figcaption></figure>
+      <figure><img src="images/bean-recipe.webp" width="480" height="1039" loading="lazy" alt="원두 18g, 물 280g 등 로스터의 추출법"><figcaption>공식 추출법 보기</figcaption></figure>
+      <figure><img src="images/bean-brew.webp" width="480" height="1039" loading="lazy" alt="저울 눈금 120g까지 부으라고 크게 안내하는 화면"><figcaption>저울을 보며 따라 내리기</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <p>추출법은 판매 페이지, 홈페이지, 봉투 뒷면에 흩어져 있어 원두를 살 때마다 다시 찾아야 합니다. Bean Archive는 봉투 사진 한 장으로 찾아 저장합니다.</p>
+        <p>AI는 봉투의 글자를 읽고, 어떤 원두인지는 코드가 정합니다. 헷갈리면 비슷한 원두를 보여 주고 고르게 합니다. 공개된 추출법이 없으면 없다고 말합니다.</p>
+        <p class="links"><a href="https://bean-archive-beta.vercel.app">Bean Archive 써 보기</a><a href="https://github.com/IaraY6009/bean-archive-agent/releases/download/showcase-demo/demo.webm">시연 영상 56초</a><a href="https://github.com/IaraY6009/bean-archive-agent">코드 보기</a></p>
+      </div>
+      <div>
+        <table class="score">
+          <caption>처음 보는 봉투 사진 88장 시험</caption>
+          <tr><th scope="row">바로 찾음</th><td>48장</td></tr>
+          <tr><th scope="row">후보로 보여 줌</th><td>35장</td></tr>
+          <tr><th scope="row">못 찾음</th><td>5장</td></tr>
+          <tr class="key"><th scope="row">다른 원두로 잘못 정함</th><td>0장</td></tr>
+        </table>
+        <p class="soft">판매처의 깨끗한 사진으로 잰 값입니다. 직접 찍은 사진은 이보다 덜 맞을 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="soolbot">
+    <h2>soolbot</h2>
+    <p class="lead">실제 판매 상품 10,977개 안에서만 추천하는 주류 챗봇</p>
+    <div class="cols">
+      <figure class="shot"><img src="images/soolbot-home.webp" width="1200" height="832" loading="lazy" alt="위스키, 와인, 사케, 우리술 가운데 하나를 고르는 첫 화면"><figcaption>술 종류를 고르고 대화를 시작합니다</figcaption></figure>
+      <dl class="facts">
+        <div><dt>수상</dt><dd>AI 부트캠프 사업단 최우수상</dd></div>
+        <div><dt>맡은 일</dt><dd>개인 프로젝트. 데이터 수집부터 배포까지</dd></div>
+        <div><dt>사용 기술</dt><dd>FastAPI, scikit-learn, Qwen, Vercel, Oracle Cloud</dd></div>
+      </dl>
+      <div>
+        <p>일반 챗봇은 없는 술을 지어내거나 가격을 틀리게 말합니다. soolbot은 데일리샷과 와인21의 상품을 모아 그 안에서만 답합니다.</p>
+        <p>"몇 개야?" 같은 질문은 AI 없이 전체 상품에서 직접 셉니다. 리뷰 한 개짜리 만점이 리뷰 수백 개짜리를 앞지르지 않도록 평점도 보정합니다.</p>
+        <p class="links"><a href="https://soolbot.vercel.app">soolbot 써 보기</a><a href="https://github.com/IaraY6009/SoolBot-Public-">코드 보기</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work small" aria-label="다른 프로젝트">
+    <article>
+      <h2>Chain Alarm</h2>
+      <p>앞 알람이 울린 시각부터 다음 알람까지의 간격을 이어서 관리하는 앱입니다. Windows와 안드로이드에서 쓰고, 만든 알람은 같은 형식의 파일로 주고받습니다.</p>
+      <p class="soft">Python, Kotlin</p>
+      <p class="links"><a href="https://github.com/IaraY6009/Chain-Alarm/releases">Chain Alarm 내려받기</a><a href="https://github.com/IaraY6009/Chain-Alarm">코드 보기</a></p>
+    </article>
+    <article>
+      <h2>YNB</h2>
+      <p>같은 네트워크에 있는 영상 장치를 찾고, 영상 주소가 응답하는지 확인하는 Python 패키지입니다. 표준 라이브러리만 쓴 최소 기능 시제품입니다.</p>
+      <p class="soft">Python, UDP, RTSP</p>
+      <p class="links"><a href="https://github.com/IaraY6009/YNBro">코드 보기</a></p>
+    </article>
+  </section>
+</div>
+
+<section class="record" id="record">
+  <div class="wrap">
+    <h2>수상과 논문</h2>
+    <ul class="awards">
+      <li><b>최우수상</b><span>대구가톨릭대학교 AI 부트캠프 사업단</span><a href="#soolbot">soolbot</a></li>
+      <li><b>장려상</b><span>대구가톨릭대학교 AI 부트캠프 사업단</span><a href="#studentai">StudentAI</a></li>
+      <li><b>장려상</b><span>대구가톨릭대학교 캡스톤디자인, 2026년 1학기</span><a href="#studentai">StudentAI</a></li>
+      <li><b>수상</b><span>한국정보기술학회 대학생논문경진대회, 2026년 6월 제주</span><a href="#studentai">StudentAI</a></li>
+    </ul>
+    <div class="paper">
+      <h3>대학 학사/장학 안내를 위한 RAG 기반 챗봇</h3>
+      <p>2026 한국정보기술학회 하계종합학술대회 논문집, 969~971쪽. 6인 공저.</p>
+      <p class="soft">문서 검색, 학생 데이터 조회, 규칙 평가를 한 창구에서 나눠 처리하는 구조를 제안했습니다.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><p>프로젝트에 대한 질문은 <a href="https://github.com/IaraY6009">GitHub</a>에 남겨 주세요.</p></footer>
+
+<script>
+const routes=[
+ [[["ai","질문의 의도를 찾습니다"],["code","학적과 성적을 조회합니다"],["code","학과별 졸업 규칙과 대조합니다"],["ai","결과를 문장으로 설명합니다"]],"StudentAI는 졸업 가능 여부를 AI에게 묻지 않습니다. 규칙으로 판정한 결과만 AI에게 넘깁니다."],
+ [[["ai","봉투 사진의 글자를 읽습니다"],["code","목록에서 원두를 찾습니다"],["you","비슷한 원두가 여럿이면 고릅니다"],["code","물의 양과 시간을 검산해 안내합니다"]],"Bean Archive는 확실하지 않으면 정하지 않습니다. 비슷한 원두를 보여 주고 사용자가 고르게 합니다."],
+ [[["code","개수를 묻는 질문인지 가립니다"],["code","전체 상품에서 직접 셉니다"],["code","센 값을 그대로 답합니다"]],"soolbot은 개수를 세는 일에 AI를 쓰지 않습니다. AI가 어림잡은 숫자가 끼어들 틈이 없습니다."],
+ [[["code","가격 조건에 맞는 상품만 남깁니다"],["code","질문과 비슷한 상품을 찾습니다"],["code","평점과 리뷰 수로 다시 정렬합니다"],["ai","상위 상품만 보고 답변을 씁니다"]],"soolbot의 AI는 코드가 골라 준 실제 상품만 보고 답합니다."]
+];
+const who={ai:"AI",code:"코드",you:"사용자"},route=document.getElementById("route"),answer=document.getElementById("answer"),asks=[...document.querySelectorAll("#asks button")];
+asks.forEach((b,n)=>b.addEventListener("click",()=>{
+  asks.forEach(x=>x.setAttribute("aria-pressed",x===b));
+  route.replaceChildren(...routes[n][0].map(([by,text],i)=>{
+    const li=document.createElement("li"),name=document.createElement("b");
+    li.dataset.by=by;li.style.setProperty("--i",i);name.textContent=who[by];li.append(name,text);return li;
+  }));
+  answer.textContent=routes[n][1];
+}));
+</script>
 </body>
 </html>
